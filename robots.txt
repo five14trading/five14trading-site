@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://five14trading.co.uk/sitemap.xml

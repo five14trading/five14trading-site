@@ -1,0 +1,18 @@
+# five14trading.co.uk
+
+Static company site for Five14 Trading Ltd. No build step: Vercel serves the files as they are.
+`vercel.json` turns on clean URLs (`/privacy` serves `privacy.html`), adds security headers and
+redirects the old shop pages (`/shop`, `/world`, `/cinema`…) to the home page.
+
+## Deploy
+1. `npx vercel` in this folder (sign in with your own Vercel account), or import the repo in the Vercel dashboard
+   with framework "Other", no build command and output directory `.`.
+2. In Vercel → Domains add `five14trading.co.uk` and `www.five14trading.co.uk` (set www to redirect to the apex).
+3. Update DNS where the domain is managed (currently Cloudflare) to the records Vercel shows.
+
+## Before going live, check
+- Privacy, terms and cookies pages are plain-English drafts: have them reviewed, and add your ICO registration
+  number to `privacy.html` if you have one.
+- "More from Five14" on the home page is a holding slot: replace it with real products when you have them.
+- The hero ledger uses sample figures and is labelled as an illustration.
+- `assets/og.png` is the social preview image (1200×630).
