@@ -59,7 +59,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacin
 .hero{position:relative;background:var(--pine);color:var(--bone);padding:150px 0 110px;overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:780px;height:780px;border-radius:50%;background:radial-gradient(closest-side,rgba(36,80,58,.9),rgba(14,36,25,0));z-index:-1}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,6vw,90px);align-items:center}
-.hero h1{font-size:clamp(42px,6.2vw,80px);line-height:1.02;letter-spacing:-.025em}
+.hero h1{font-size:clamp(42px,5.6vw,74px);line-height:1.02;letter-spacing:-.025em}
 .hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .line>span{display:block}
 .hero .lede{font-size:clamp(18px,1.5vw,20px);line-height:1.6;color:#C9D3CB;max-width:34em;margin:28px 0 36px}
@@ -67,8 +67,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacin
 @media(max-width:940px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero{padding:128px 0 80px}}
 
 /* Ledger illustration */
-.ledger{position:relative;background:var(--bone);color:var(--ink);border-radius:20px;padding:26px 26px 22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);font-size:14.5px}
-.ledger::after{content:"";position:absolute;inset:14px -14px -14px 14px;border-radius:20px;background:var(--fern-2);z-index:-1;opacity:.55}
+.ledger{margin:0;position:relative;background:var(--bone);color:var(--ink);border-radius:20px;padding:26px 26px 22px;box-shadow:16px 16px 0 #1F4632,0 40px 80px -30px rgba(0,0,0,.6);font-size:14.5px}
 .ledger-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}
 .ledger-top h2{font-size:20px}
 .ledger-top span{font-size:13px;color:var(--mute)}
@@ -109,7 +108,10 @@ section{position:relative}
 .feat li svg{width:20px;height:20px;margin-top:2px;color:var(--brass)}
 .feat b{font-weight:600}
 .product .actions{display:flex;flex-wrap:wrap;gap:12px}
-.product-art{background:var(--fern);position:relative;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:16px;overflow:hidden}
+.product-art{background:var(--fern);position:relative;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;overflow:hidden}
+.made{position:relative;font-family:var(--serif);font-size:clamp(28px,3vw,40px);line-height:1.15;color:var(--bone);max-width:11em;margin:0}
+
+.mods{position:relative;display:grid;gap:14px}
 .product-art::before{content:"";position:absolute;width:520px;height:520px;right:-180px;top:-160px;border-radius:50%;background:radial-gradient(closest-side,rgba(176,141,87,.28),transparent)}
 .modules-title{position:relative;color:var(--bone);font:600 15px var(--sans)}
 .modules{position:relative;display:flex;flex-wrap:wrap;gap:10px}
@@ -197,3 +199,12 @@ section{position:relative}
 @keyframes row{to{opacity:1;transform:none}}
 @keyframes pop{to{opacity:1;transform:none}}
 @keyframes grow{to{transform:scaleX(1)}}
+
+/* Small screens: keep the ledger's figures in their columns */
+@media(max-width:520px){
+  .ledger{padding:20px 16px 18px;font-size:13.5px;box-shadow:10px 10px 0 #1F4632,0 30px 60px -30px rgba(0,0,0,.6);margin-right:10px}
+  .ledger-top{flex-direction:column;gap:2px}
+  .entry .n{width:auto;padding-left:10px}
+  .entry .cr td.acc{padding-left:12px}
+  .balanced{padding:4px 9px 4px 6px;font-size:12.5px}
+}
