@@ -13,6 +13,8 @@ redirects the old shop pages (`/shop`, `/world`, `/cinema`…) to the home page.
 ## Before going live, check
 - Privacy, terms and cookies pages are plain-English drafts: have them reviewed, and add your ICO registration
   number to `privacy.html` if you have one.
-- "More from Five14" on the home page is a holding slot: replace it with real products when you have them.
-- The hero ledger uses sample figures and is labelled as an illustration.
+- The two "Coming soon" products ("Next product", "And another") are placeholders, in the hero shelf and the
+  products grid. To add a real product, copy the StewardBooks `<li class="product">` block in `index.html` and set
+  its colours with the `--p` (band) and `--p-ink` (text) custom properties.
+- The Services list is a first draft: confirm which services you actually offer.
 - `assets/og.png` is the social preview image (1200×630).
