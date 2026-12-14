@@ -19,3 +19,10 @@ redirects the old shop pages (`/shop`, `/world`, `/cinema`…) to the home page.
 - The logo (`assets/emblem.svg`) and colours come from the previous five14trading site.
 - The Services list is a first draft: confirm which services you actually offer.
 - `assets/og.png` is the social preview image (1200×630).
+
+## GitHub Pages (alternative or preview)
+The site also works on GitHub Pages as it is: all links are relative, and Pages serves `/privacy` from
+`privacy.html` on its own. In the repo go to Settings → Pages → "Deploy from a branch", branch `main`, folder `/`.
+It appears at https://five14trading.github.io/five14trading-site/.
+`vercel.json` (security headers, redirects of old shop pages) only applies on Vercel; Pages ignores it.
+Point the five14trading.co.uk domain at one host only: Vercel or Pages, not both.
