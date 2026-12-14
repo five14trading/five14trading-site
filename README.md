@@ -16,6 +16,6 @@ redirects the old shop pages (`/shop`, `/world`, `/cinema`…) to the home page.
 - The two "Coming soon" products ("Next product", "And another") are placeholders. They appear in three places in
   `index.html`: the hero plates, the studio orbit, and the products slide. To add a real product, copy the
   StewardBooks `<li class="product">` block on the products slide and swap its plate icon in the hero.
-- The logo (`assets/emblem.svg`) and colours come from the previous five14 site.
+- The logo (`assets/emblem.svg`) and colours come from the previous five14trading site.
 - The Services list is a first draft: confirm which services you actually offer.
 - `assets/og.png` is the social preview image (1200×630).
