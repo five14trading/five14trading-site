@@ -13,8 +13,9 @@ redirects the old shop pages (`/shop`, `/world`, `/cinema`…) to the home page.
 ## Before going live, check
 - Privacy, terms and cookies pages are plain-English drafts: have them reviewed, and add your ICO registration
   number to `privacy.html` if you have one.
-- The two "Coming soon" products ("Next product", "And another") are placeholders, in the hero shelf and the
-  products grid. To add a real product, copy the StewardBooks `<li class="product">` block in `index.html` and set
-  its colours with the `--p` (band) and `--p-ink` (text) custom properties.
+- The two "Coming soon" products ("Next product", "And another") are placeholders. They appear in three places in
+  `index.html`: the hero plates, the studio orbit, and the products slide. To add a real product, copy the
+  StewardBooks `<li class="product">` block on the products slide and swap its plate icon in the hero.
+- The logo (`assets/emblem.svg`) and colours come from the previous five14 site.
 - The Services list is a first draft: confirm which services you actually offer.
 - `assets/og.png` is the social preview image (1200×630).
