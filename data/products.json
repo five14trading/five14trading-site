@@ -1,55 +1,329 @@
 {
-  "_readme": "Shop data. Edit this file, then run: python3 scripts/build.py. 'sample: true' shows a 'sample products' notice on the site; set it to false once these are real products. Photos are free Unsplash stock photos (unsplash.com/license), loaded from images.unsplash.com. Marketplace links below are test links to each marketplace's home page.",
+  "_readme": "Shop data. Edit this file, then run: python3 scripts/build.py. Each product gets its own page at /shop/<id>/. 'image' may also be a list of images for a gallery. 'sample: true' shows a 'sample products' notice on the site; set it to false once these are real products. Photos are free Unsplash stock photos (unsplash.com/license), loaded from images.unsplash.com. Marketplace links below are test links to each marketplace's home page.",
   "sample": true,
   "currency": "£",
   "stores": [
-    { "id": "amazon", "name": "Amazon", "line": "Fast delivery with Prime on most pieces.", "url": "https://www.amazon.co.uk/" },
-    { "id": "etsy", "name": "Etsy", "line": "Our full range, including limited runs.", "url": "https://www.etsy.com/uk/" },
-    { "id": "ebay", "name": "eBay", "line": "Occasional one-offs and end-of-line pieces.", "url": "https://www.ebay.co.uk/" }
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "line": "Fast delivery with Prime on most pieces.",
+      "url": "https://www.amazon.co.uk/"
+    },
+    {
+      "id": "etsy",
+      "name": "Etsy",
+      "line": "Our full range, including limited runs.",
+      "url": "https://www.etsy.com/uk/"
+    },
+    {
+      "id": "ebay",
+      "name": "eBay",
+      "line": "Occasional one-offs and end-of-line pieces.",
+      "url": "https://www.ebay.co.uk/"
+    }
   ],
-  "categories": ["Rings", "Necklaces", "Earrings", "Bracelets"],
+  "categories": [
+    "Rings",
+    "Necklaces",
+    "Earrings",
+    "Bracelets"
+  ],
   "products": [
-    { "id": "twin-band-ring", "name": "Twin Band Ring", "category": "Rings", "blurb": "Two interlocking bands in gold-plated sterling silver.", "price": 38, "featured": true,
-      "image": "https://images.unsplash.com/photo-1622398925373-3f91b1e275f5", "alt": "Two interlocking gold bands on cream fabric",
-      "links": { "amazon": "https://www.amazon.co.uk/", "etsy": "https://www.etsy.com/uk/" } },
-    { "id": "fine-gold-chain", "name": "Fine Gold Chain", "category": "Necklaces", "blurb": "A delicate everyday chain, 45 cm with a 5 cm extender.", "price": 32, "featured": true,
-      "image": "https://images.unsplash.com/photo-1611107683227-e9060eccd846", "alt": "Fine gold chain necklace on a white surface",
-      "links": { "amazon": "https://www.amazon.co.uk/", "etsy": "https://www.etsy.com/uk/", "ebay": "https://www.ebay.co.uk/" } },
-    { "id": "twisted-gold-hoops", "name": "Twisted Gold Hoops", "category": "Earrings", "blurb": "Lightweight twisted hoops that catch the light.", "price": 26, "featured": true,
-      "image": "https://images.unsplash.com/photo-1617038220319-276d3cfab638", "alt": "Two twisted gold hoop earrings on white stones",
-      "links": { "amazon": "https://www.amazon.co.uk/", "etsy": "https://www.etsy.com/uk/" } },
-    { "id": "shell-charm-bracelet", "name": "Shell Charm Bracelet", "category": "Bracelets", "blurb": "Freshwater pearls and little shell charms on a gold chain.", "price": 44, "featured": true,
-      "image": "https://images.unsplash.com/photo-1786052337516-9fb23fcf36de", "alt": "Gold charm bracelet with pearls and shell-shaped charms",
-      "links": { "etsy": "https://www.etsy.com/uk/" } },
-    { "id": "oval-locket", "name": "Oval Locket Pendant", "category": "Necklaces", "blurb": "A hand-finished oval pendant with room for a tiny photo.", "price": 48, "featured": true,
-      "image": "https://images.unsplash.com/photo-1783541507490-edb026e2a961", "alt": "Gold necklace with an oval pendant on a textured surface",
-      "links": { "amazon": "https://www.amazon.co.uk/", "etsy": "https://www.etsy.com/uk/" } },
-    { "id": "rose-halo-ring", "name": "Rose Halo Ring", "category": "Rings", "blurb": "A pink stone framed by a halo of tiny crystals.", "price": 56, "featured": true,
-      "image": "https://images.unsplash.com/photo-1603561591411-07134e71a2a9", "alt": "Rose gold ring with a rectangular pink stone and small crystals",
-      "links": { "amazon": "https://www.amazon.co.uk/", "ebay": "https://www.ebay.co.uk/" } },
-    { "id": "pearl-studs", "name": "Pearl Studs", "category": "Earrings", "blurb": "Classic freshwater pearl studs on sterling silver posts.", "price": 24, "featured": true,
-      "image": "https://images.unsplash.com/photo-1682822749969-61a63203c501", "alt": "A pair of pearl earrings on a table",
-      "links": { "amazon": "https://www.amazon.co.uk/", "etsy": "https://www.etsy.com/uk/", "ebay": "https://www.ebay.co.uk/" } },
-    { "id": "gold-cuff-pair", "name": "Gold Cuff Pair", "category": "Bracelets", "blurb": "Two slim open cuffs, made to be worn together or apart.", "price": 42, "featured": true,
-      "image": "https://images.unsplash.com/photo-1690175867343-2af70ea57537", "alt": "A pair of gold bracelets on a wooden box",
-      "links": { "amazon": "https://www.amazon.co.uk/", "etsy": "https://www.etsy.com/uk/" } },
-    { "id": "classic-gold-band", "name": "Classic Gold Band", "category": "Rings", "blurb": "A simple polished band for every day.", "price": 29, "featured": false,
-      "image": "https://images.unsplash.com/photo-1598560917807-1bae44bd2be8", "alt": "Gold ring on a white surface",
-      "links": { "amazon": "https://www.amazon.co.uk/", "ebay": "https://www.ebay.co.uk/" } },
-    { "id": "solitaire-ring", "name": "Solitaire Ring", "category": "Rings", "blurb": "A single clear stone on a slim silver band, gift boxed.", "price": 64, "featured": false,
-      "image": "https://images.unsplash.com/photo-1605100804763-247f67b3557e", "alt": "Silver ring with a clear stone in a black box",
-      "links": { "amazon": "https://www.amazon.co.uk/", "etsy": "https://www.etsy.com/uk/" } },
-    { "id": "sapphire-drop", "name": "Blue Drop Pendant", "category": "Necklaces", "blurb": "A deep blue stone on a fine silver chain.", "price": 52, "featured": false,
-      "image": "https://images.unsplash.com/photo-1610661022658-5068c4d8f286", "alt": "Silver necklace with a blue gemstone pendant",
-      "links": { "etsy": "https://www.etsy.com/uk/", "ebay": "https://www.ebay.co.uk/" } },
-    { "id": "silver-heart", "name": "Silver Heart Necklace", "category": "Necklaces", "blurb": "A small puffed heart on a sterling silver chain.", "price": 30, "featured": false,
-      "image": "https://images.unsplash.com/photo-1589128777073-263566ae5e4d", "alt": "Silver heart pendant necklace on a white background",
-      "links": { "amazon": "https://www.amazon.co.uk/", "etsy": "https://www.etsy.com/uk/" } },
-    { "id": "heart-link-bracelet", "name": "Heart Link Bracelet", "category": "Bracelets", "blurb": "Silver heart links with two small red stones.", "price": 36, "featured": false,
-      "image": "https://images.unsplash.com/photo-1676291055501-286c48bb186f", "alt": "Silver bracelet with hearts and two red stones",
-      "links": { "amazon": "https://www.amazon.co.uk/", "ebay": "https://www.ebay.co.uk/" } },
-    { "id": "tennis-bracelet", "name": "Tennis Bracelet", "category": "Bracelets", "blurb": "A continuous line of crystals set in gold-plated silver.", "price": 68, "featured": false,
-      "image": "https://images.unsplash.com/photo-1611598935678-c88dca238fce", "alt": "Gold bracelet set with clear stones",
-      "links": { "amazon": "https://www.amazon.co.uk/", "etsy": "https://www.etsy.com/uk/", "ebay": "https://www.ebay.co.uk/" } }
+    {
+      "id": "twin-band-ring",
+      "name": "Twin Band Ring",
+      "category": "Rings",
+      "blurb": "Two interlocking bands in gold-plated sterling silver.",
+      "description": "Two slim bands, joined so they move together as one ring. Comfortable enough to wear every day, and easy to stack with other rings.",
+      "details": [
+        "Gold-plated sterling silver",
+        "Band width 2 mm each",
+        "UK sizes J to R",
+        "Gift box included"
+      ],
+      "price": 38,
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1622398925373-3f91b1e275f5",
+      "alt": "Two interlocking gold bands on cream fabric",
+      "links": {
+        "amazon": "https://www.amazon.co.uk/",
+        "etsy": "https://www.etsy.com/uk/"
+      }
+    },
+    {
+      "id": "fine-gold-chain",
+      "name": "Fine Gold Chain",
+      "category": "Necklaces",
+      "blurb": "A delicate everyday chain, 45 cm with a 5 cm extender.",
+      "description": "A fine, flat-link chain that sits close to the neck. Wear it on its own or layer it with a pendant.",
+      "details": [
+        "Gold-plated sterling silver",
+        "45 cm with 5 cm extender",
+        "Lobster clasp",
+        "Gift box included"
+      ],
+      "price": 32,
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1611107683227-e9060eccd846",
+      "alt": "Fine gold chain necklace on a white surface",
+      "links": {
+        "amazon": "https://www.amazon.co.uk/",
+        "etsy": "https://www.etsy.com/uk/",
+        "ebay": "https://www.ebay.co.uk/"
+      }
+    },
+    {
+      "id": "twisted-gold-hoops",
+      "name": "Twisted Gold Hoops",
+      "category": "Earrings",
+      "blurb": "Lightweight twisted hoops that catch the light.",
+      "description": "Mid-size hoops with a twist that catches the light from every angle. Light enough to wear all day.",
+      "details": [
+        "Gold-plated brass, sterling silver posts",
+        "Diameter 22 mm",
+        "Hinged snap closure",
+        "Nickel free"
+      ],
+      "price": 26,
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1617038220319-276d3cfab638",
+      "alt": "Two twisted gold hoop earrings on white stones",
+      "links": {
+        "amazon": "https://www.amazon.co.uk/",
+        "etsy": "https://www.etsy.com/uk/"
+      }
+    },
+    {
+      "id": "shell-charm-bracelet",
+      "name": "Shell Charm Bracelet",
+      "category": "Bracelets",
+      "blurb": "Freshwater pearls and little shell charms on a gold chain.",
+      "description": "A seaside-inspired chain bracelet with freshwater pearls and small shell charms.",
+      "details": [
+        "Gold-plated stainless steel",
+        "Freshwater pearls",
+        "17 cm with 4 cm extender",
+        "Water resistant"
+      ],
+      "price": 44,
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1786052337516-9fb23fcf36de",
+      "alt": "Gold charm bracelet with pearls and shell-shaped charms",
+      "links": {
+        "etsy": "https://www.etsy.com/uk/"
+      }
+    },
+    {
+      "id": "oval-locket",
+      "name": "Oval Locket Pendant",
+      "category": "Necklaces",
+      "blurb": "A hand-finished oval pendant with room for a tiny photo.",
+      "description": "An oval pendant with a hinged front, with room inside for a tiny photo or note.",
+      "details": [
+        "Gold-plated sterling silver",
+        "Pendant 22 × 16 mm",
+        "50 cm chain included",
+        "Gift box included"
+      ],
+      "price": 48,
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1783541507490-edb026e2a961",
+      "alt": "Gold necklace with an oval pendant on a textured surface",
+      "links": {
+        "amazon": "https://www.amazon.co.uk/",
+        "etsy": "https://www.etsy.com/uk/"
+      }
+    },
+    {
+      "id": "rose-halo-ring",
+      "name": "Rose Halo Ring",
+      "category": "Rings",
+      "blurb": "A pink stone framed by a halo of tiny crystals.",
+      "description": "A soft pink stone framed by a halo of tiny crystals, on a rose-gold band.",
+      "details": [
+        "Rose gold-plated sterling silver",
+        "Pink cubic zirconia",
+        "UK sizes J to R",
+        "Gift box included"
+      ],
+      "price": 56,
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1603561591411-07134e71a2a9",
+      "alt": "Rose gold ring with a rectangular pink stone and small crystals",
+      "links": {
+        "amazon": "https://www.amazon.co.uk/",
+        "ebay": "https://www.ebay.co.uk/"
+      }
+    },
+    {
+      "id": "pearl-studs",
+      "name": "Pearl Studs",
+      "category": "Earrings",
+      "blurb": "Classic freshwater pearl studs on sterling silver posts.",
+      "description": "Round freshwater pearl studs: simple, classic and easy to wear with anything.",
+      "details": [
+        "Freshwater pearls, 7 mm",
+        "Sterling silver posts",
+        "Butterfly backs",
+        "Gift box included"
+      ],
+      "price": 24,
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1682822749969-61a63203c501",
+      "alt": "A pair of pearl earrings on a table",
+      "links": {
+        "amazon": "https://www.amazon.co.uk/",
+        "etsy": "https://www.etsy.com/uk/",
+        "ebay": "https://www.ebay.co.uk/"
+      }
+    },
+    {
+      "id": "gold-cuff-pair",
+      "name": "Gold Cuff Pair",
+      "category": "Bracelets",
+      "blurb": "Two slim open cuffs, made to be worn together or apart.",
+      "description": "Two open cuffs with a brushed finish. Wear one, or both together.",
+      "details": [
+        "Gold-plated brass",
+        "Adjustable, fits most wrists",
+        "Brushed and polished finish",
+        "Sold as a pair"
+      ],
+      "price": 42,
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1690175867343-2af70ea57537",
+      "alt": "A pair of gold bracelets on a wooden box",
+      "links": {
+        "amazon": "https://www.amazon.co.uk/",
+        "etsy": "https://www.etsy.com/uk/"
+      }
+    },
+    {
+      "id": "classic-gold-band",
+      "name": "Classic Gold Band",
+      "category": "Rings",
+      "blurb": "A simple polished band for every day.",
+      "description": "A polished, comfort-fit band that suits any hand.",
+      "details": [
+        "Gold-plated sterling silver",
+        "Band width 3 mm",
+        "UK sizes J to T",
+        "Gift box included"
+      ],
+      "price": 29,
+      "featured": false,
+      "image": "https://images.unsplash.com/photo-1598560917807-1bae44bd2be8",
+      "alt": "Gold ring on a white surface",
+      "links": {
+        "amazon": "https://www.amazon.co.uk/",
+        "ebay": "https://www.ebay.co.uk/"
+      }
+    },
+    {
+      "id": "solitaire-ring",
+      "name": "Solitaire Ring",
+      "category": "Rings",
+      "blurb": "A single clear stone on a slim silver band, gift boxed.",
+      "description": "A single clear stone held high in a four-claw setting on a slim silver band.",
+      "details": [
+        "Sterling silver",
+        "6 mm cubic zirconia",
+        "UK sizes J to R",
+        "Gift box included"
+      ],
+      "price": 64,
+      "featured": false,
+      "image": "https://images.unsplash.com/photo-1605100804763-247f67b3557e",
+      "alt": "Silver ring with a clear stone in a black box",
+      "links": {
+        "amazon": "https://www.amazon.co.uk/",
+        "etsy": "https://www.etsy.com/uk/"
+      }
+    },
+    {
+      "id": "sapphire-drop",
+      "name": "Blue Drop Pendant",
+      "category": "Necklaces",
+      "blurb": "A deep blue stone on a fine silver chain.",
+      "description": "A deep blue teardrop stone on a fine chain, for evenings or every day.",
+      "details": [
+        "Sterling silver",
+        "Blue cubic zirconia",
+        "45 cm chain",
+        "Gift box included"
+      ],
+      "price": 52,
+      "featured": false,
+      "image": "https://images.unsplash.com/photo-1610661022658-5068c4d8f286",
+      "alt": "Silver necklace with a blue gemstone pendant",
+      "links": {
+        "etsy": "https://www.etsy.com/uk/",
+        "ebay": "https://www.ebay.co.uk/"
+      }
+    },
+    {
+      "id": "silver-heart",
+      "name": "Silver Heart Necklace",
+      "category": "Necklaces",
+      "blurb": "A small puffed heart on a sterling silver chain.",
+      "description": "A small puffed heart that moves freely along a fine chain.",
+      "details": [
+        "Sterling silver",
+        "Heart 12 mm",
+        "45 cm chain",
+        "Gift box included"
+      ],
+      "price": 30,
+      "featured": false,
+      "image": "https://images.unsplash.com/photo-1589128777073-263566ae5e4d",
+      "alt": "Silver heart pendant necklace on a white background",
+      "links": {
+        "amazon": "https://www.amazon.co.uk/",
+        "etsy": "https://www.etsy.com/uk/"
+      }
+    },
+    {
+      "id": "heart-link-bracelet",
+      "name": "Heart Link Bracelet",
+      "category": "Bracelets",
+      "blurb": "Silver heart links with two small red stones.",
+      "description": "Linked silver hearts with two small red stones, finished with a toggle clasp.",
+      "details": [
+        "Sterling silver",
+        "Red cubic zirconia",
+        "18 cm",
+        "Toggle clasp"
+      ],
+      "price": 36,
+      "featured": false,
+      "image": "https://images.unsplash.com/photo-1676291055501-286c48bb186f",
+      "alt": "Silver bracelet with hearts and two red stones",
+      "links": {
+        "amazon": "https://www.amazon.co.uk/",
+        "ebay": "https://www.ebay.co.uk/"
+      }
+    },
+    {
+      "id": "tennis-bracelet",
+      "name": "Tennis Bracelet",
+      "category": "Bracelets",
+      "blurb": "A continuous line of crystals set in gold-plated silver.",
+      "description": "A continuous line of crystals that sparkles with every movement.",
+      "details": [
+        "Gold-plated sterling silver",
+        "3 mm cubic zirconia",
+        "18 cm",
+        "Box clasp with safety catch"
+      ],
+      "price": 68,
+      "featured": false,
+      "image": "https://images.unsplash.com/photo-1611598935678-c88dca238fce",
+      "alt": "Gold bracelet set with clear stones",
+      "links": {
+        "amazon": "https://www.amazon.co.uk/",
+        "etsy": "https://www.etsy.com/uk/",
+        "ebay": "https://www.ebay.co.uk/"
+      }
+    }
   ]
 }

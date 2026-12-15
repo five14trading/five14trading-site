@@ -26,11 +26,16 @@ All products, categories and marketplace shops live in `data/products.json`. Aft
 
     python3 scripts/build.py
 
-which rewrites the generated parts of `index.html` (featured rail, where-to-buy cards) and `shop.html`
-(filters, product grid). Commit the result; the hosts serve the HTML as it is, with no build step.
+which writes `shop/index.html` (the catalogue with filters), one page per product at
+`shop/<id>/index.html`, the sitemap, and the generated parts of `index.html` (featured rail, where-to-buy cards).
+Commit the result; the hosts serve the HTML as it is, with no build step. Pages live in folders
+(`/shop/`, `/shop/pearl-studs/`, `/privacy/`), so the same addresses work on Vercel, GitHub Pages and any
+local server, e.g. `python3 -m http.server`.
 - `featured: true` puts a product in the home page rail (8 looks best).
 - `links` holds only the marketplaces a product is on: `amazon`, `etsy`, `ebay` (add more under `stores`).
-- `image` can be a full URL or a file in `assets/` (e.g. `./assets/products/twin-band.webp`).
+- `description` and `details` fill the product page; `blurb` is the one line on cards.
+- `image` can be a full URL or a file in `assets/` (e.g. `./assets/products/twin-band.webp`), or a list of them for a photo gallery.
+- A product's `id` is its address: `/shop/<id>/`. Don't change it once the site is live.
 - Set `"sample": false` when the data is real: that removes the notice and adds product data for search engines.
 
 ## GitHub Pages (alternative or preview)

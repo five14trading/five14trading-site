@@ -44,6 +44,13 @@
     window.addEventListener('hashchange', () => apply(location.hash.slice(1) || 'all'));
   }
 
+  // Product page: thumbnails swap the main photo.
+  const mainImg = document.querySelector('[data-main]');
+  document.querySelectorAll('.thumb').forEach((t, _, all) => t.addEventListener('click', () => {
+    if (mainImg) mainImg.src = t.dataset.src;
+    all.forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
+  }));
+
   const y = document.querySelector('[data-year]');
   if (y) y.textContent = new Date().getFullYear();
 }
