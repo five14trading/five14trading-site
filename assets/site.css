@@ -86,28 +86,7 @@ mark{background:var(--champagne);color:var(--ink);padding:0 .14em;margin:0 -.04e
 .plate-label{position:absolute;left:0;right:0;bottom:0;font:600 21px/1.1 var(--serif);display:flex;flex-direction:column;align-items:center;gap:4px}
 .plate-label small{font:500 12px/1 var(--sans);color:var(--muted)}
 
-/* 2. Studio */
-.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:56px}
-.split .display{font-size:clamp(44px,5vw,80px)}
-.split-copy p{margin-top:28px;max-width:460px;font-size:18px;color:var(--muted)}
-.orbit{position:relative;width:min(520px,100%);aspect-ratio:1;justify-self:center;container-type:inline-size}
-.ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);border:1px solid #ECE6D8}
-.ring-1{width:100%;height:100%;background:radial-gradient(circle,#F8F4EC 0,transparent 70%)}
-.ring-2{width:74%;height:74%;border-color:#E6DECD}
-.ring-3{width:46%;height:46%;background:var(--ivory);box-shadow:0 20px 60px -20px rgba(23,62,48,.25)}
-.core{position:absolute;left:50%;top:50%;width:30%;transform:translate(-50%,-50%)}
-.core img{width:100%;height:auto}
-.spin{position:absolute;inset:0}
-.sat{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateX(var(--rad)) rotate(calc(-1 * var(--a)))}
-.sat-a{--a:-50deg;--rad:50cqw}
-.sat-b{--a:150deg;--rad:37cqw}
-.sat-c{--a:62deg;--rad:50cqw}
-.bubble{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;padding:12px 18px;border-radius:999px;font:600 15px/1 var(--sans);box-shadow:0 14px 30px -14px rgba(17,19,18,.4)}
-.b-green{background:var(--green);color:var(--ivory)}
-.b-gold{background:var(--champagne);color:var(--ink)}
-.b-line{background:var(--white);color:var(--muted);border:1.5px dashed var(--gold)}
-
-/* 3. Products */
+/* 2. Software */
 .products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1180px;width:100%;margin:0 auto}
 .product{display:flex;flex-direction:column;gap:12px;padding:16px 16px 26px;background:var(--white);border-radius:26px;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .product:hover{transform:translateY(-6px);box-shadow:0 30px 60px -34px rgba(23,62,48,.45)}
@@ -130,17 +109,59 @@ mark{background:var(--champagne);color:var(--ink);padding:0 .14em;margin:0 -.04e
 .mock-soon{align-items:center;justify-content:center;gap:12px;background:repeating-linear-gradient(135deg,var(--ivory) 0 12px,#EFE9DC 12px 24px);border:1.5px dashed var(--line);color:var(--muted);font:italic 500 20px/1 var(--serif)}
 .mock-soon img{opacity:.85}
 
-/* 4. Services tree */
-.tree{width:100%;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
-.root{display:inline-flex;align-items:center;height:72px;padding:0 40px;border-radius:22px;background:var(--green);color:var(--ivory);text-decoration:none;font:600 30px/1 var(--serif);box-shadow:0 20px 40px -20px rgba(23,62,48,.6);transition:transform .3s var(--ease)}
-.root:hover{transform:translateY(-3px)}
-.branches{width:75%;height:84px;color:#C9BEA4}
-.nodes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;width:100%}
-.nodes li{background:var(--white);border-radius:20px;padding:22px 22px 24px;box-shadow:0 1px 0 rgba(32,41,34,.04)}
-.nodes i{display:block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-bottom:16px}
-.nodes h3{font:600 25px/1.1 var(--serif)}
-.nodes p{margin-top:8px;font-size:14.5px;color:var(--muted)}
-.tree-foot{margin-top:28px;font-size:15px;color:var(--muted)}
+
+/* Hero photo plates */
+.obj-photo{left:30%;top:6%;width:40%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid var(--champagne);box-shadow:0 8px 0 #B89C66;filter:drop-shadow(0 16px 12px rgba(23,62,48,.2))}
+
+/* 3. Shop slide: a horizontal rail of featured pieces */
+.shop-slide{gap:36px;padding-right:0}
+.shop-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding-right:clamp(24px,6vw,96px)}
+.shop-head p{margin-top:18px;max-width:520px;font-size:18px;color:var(--muted)}
+.shop-controls{display:flex;align-items:center;gap:10px;flex:none}
+.arrow{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background-color .2s,color .2s}
+.arrow svg{width:22px;height:22px}
+.arrow:hover{background:var(--ink);color:var(--ivory)}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:0;padding:6px clamp(24px,6vw,96px) 18px 0;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail .item{flex:0 0 clamp(250px,22vw,310px);scroll-snap-align:start}
+.rail .item-img{aspect-ratio:auto;height:clamp(150px,24vh,260px)}
+
+/* Product card (home rail and shop grid) */
+.item{display:flex;flex-direction:column;background:var(--white);border-radius:24px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.item:hover{transform:translateY(-5px);box-shadow:0 28px 50px -30px rgba(23,62,48,.45)}
+.item-img{aspect-ratio:5/6;overflow:hidden;background:var(--ivory)}
+.item-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.item:hover .item-img img{transform:scale(1.05)}
+.item-body{display:flex;flex-direction:column;gap:6px;padding:18px 20px 20px;flex:1}
+.item-cat{font-size:13px;color:var(--gold-d)}
+.item h3{font:600 25px/1.1 var(--serif)}
+.item-blurb{font-size:14.5px;color:var(--muted);line-height:1.5}
+.item-price{margin-top:4px;font-weight:600;font-size:16px}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;padding-top:12px}
+.buy-label{font-size:13px;color:var(--muted);margin-right:2px}
+.buy-btn{display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-weight:500;text-decoration:none;color:var(--ink);transition:background-color .2s,border-color .2s,color .2s}
+.buy-btn:hover{background:var(--green);border-color:var(--green);color:var(--ivory)}
+.sample-note{font-size:13px;color:var(--muted);text-align:center;padding-right:clamp(24px,6vw,96px)}
+
+/* 4. Where to buy */
+.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;width:100%;margin:0 auto}
+.store{display:flex;flex-direction:column;gap:12px;padding:34px 32px 30px;border-radius:26px;background:var(--white);text-decoration:none;color:var(--ink);border:1px solid transparent;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.store:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 28px 50px -30px rgba(23,62,48,.4)}
+.store-name{font:600 44px/1 var(--serif)}
+.store p{color:var(--muted);font-size:15.5px}
+.store-go{margin-top:auto;padding-top:14px;font-weight:500;color:var(--green);border-top:1px solid var(--line)}
+
+/* Shop page */
+.shop-top{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.shop-top p{margin-top:18px;max-width:560px;font-size:18px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px/1 var(--sans);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.shop-count{margin:36px 0 18px;font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.grid .item[hidden]{display:none}
+.shop-page .sample-note{margin-top:28px;padding-right:0}
 
 /* 5. About */
 .about{display:grid;place-items:center;text-align:center}
@@ -193,54 +214,55 @@ mark{background:var(--champagne);color:var(--ink);padding:0 .14em;margin:0 -.04e
 /* Smaller screens */
 @media (max-width:1100px){.nav{display:none}.site-head{gap:18px}}
 @media (max-width:999px){
-  .split{grid-template-columns:1fr;text-align:center}
-  .split-copy p{margin-inline:auto}
   .products{grid-template-columns:1fr 1fr}
-  .nodes{grid-template-columns:1fr 1fr}
-  .branches{display:none}
-  .root{margin-bottom:24px}
+  .stores{grid-template-columns:1fr}
+  .shop-head{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:640px){
   :root{--frame:8px;--r:24px}
   .site-head{left:var(--frame);right:var(--frame);transform:none;justify-content:space-between;top:calc(var(--frame) + 8px);padding-left:14px;margin:0 6px}
   .brand span{font-size:25px}
   .hero h1 mark{white-space:normal}
-  .hero h1 br,.split-copy br{display:none}
+  .hero h1 br{display:none}
+  .shop-controls .arrow{display:none}
+  .shop-controls{width:100%}
+  .shop-controls .btn{flex:1}
+  .shop-slide{padding-right:0}
+  .rail{padding-right:20px}
+  .rail .item{flex-basis:78%}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .grid .item-body{padding:14px}
+  .grid .item h3{font-size:21px}
+  .grid .item-blurb{display:none}
+  .store-name{font-size:38px}
   .dots{display:none}
   .panel{padding:104px 20px 48px}
   .hero{padding-top:120px}
-  .hero-copy>p,.center-head p,.split-copy p,.about-copy>p{font-size:16.5px}
+  .hero-copy>p,.center-head p,.shop-head p,.shop-top p,.about-copy>p{font-size:16.5px}
   .actions .btn{flex:1 1 100%}
   .plates{flex-wrap:wrap;gap:0;min-height:0;margin-top:40px}
   .plate{width:50%;margin:0 0 12px!important}
   .plate-label{font-size:18px}
   .stack{gap:40px}
-  .products,.routes,.nodes{grid-template-columns:1fr}
+  .products,.routes{grid-template-columns:1fr}
   .mock{height:auto;min-height:190px}
-  .orbit{width:78%;margin-top:8px}
-  .bubble{padding:9px 13px;font-size:13px}
   .route{padding:26px}
   .route h3{font-size:30px}
   .corner{width:150px}
   .site-foot{flex-direction:column}
 }
 
-/* Motion. One entrance per slide as it arrives, plus gentle continuous movement in the hero and orbit.
+/* Motion. One entrance per slide as it arrives, plus gentle floating in the hero.
    Nothing moves for visitors who ask for reduced motion. */
 @media (prefers-reduced-motion:no-preference){
   .js .anim{opacity:0;transform:translateY(26px)}
   .js .on .anim{opacity:1;transform:none;transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
   .js .on .product.anim:hover{transform:translateY(-6px);transition-delay:0s}
-  .js .on .route.anim:hover{transform:translateY(-5px);transition-delay:0s}
+  .js .on .route.anim:hover,.js .on .store.anim:hover{transform:translateY(-5px);transition-delay:0s}
   .js .plate{opacity:0;transform:translateY(60px)}
   .js .on .plate{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1.2s cubic-bezier(.2,1.2,.3,1);transition-delay:calc(.45s + var(--i) * .12s)}
   .obj{animation:bob 5s ease-in-out infinite;animation-delay:calc(var(--i) * -1.2s)}
   .plate a:hover .obj{animation-play-state:paused}
-  .spin{animation:spin 70s linear infinite}
-  .bubble{animation:unspin 70s linear infinite}
-  .core{animation:breathe 6s ease-in-out infinite}
-  .js .branches path{stroke-dasharray:1400;stroke-dashoffset:1400}
-  .js .on .branches path{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s var(--ease) .35s}
   .corner{animation:turn 90s linear infinite}
   .c-tr,.c-bl{animation-direction:reverse}
   .js mark{background-color:transparent;background-image:linear-gradient(var(--champagne),var(--champagne));background-repeat:no-repeat;background-size:0 100%;transition:background-size .8s var(--ease) .5s}
@@ -248,8 +270,5 @@ mark{background:var(--champagne);color:var(--ink);padding:0 .14em;margin:0 -.04e
   .js .hero mark{transition-delay:.7s}
 }
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes unspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
-@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.05)}}
 @keyframes turn{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
