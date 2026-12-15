@@ -1,5 +1,5 @@
 {
-  "_readme": "Shop data. Edit this file, then run: python3 scripts/build.py. Each product gets its own page at /shop/<id>/. 'image' may also be a list of images for a gallery. 'sample: true' shows a 'sample products' notice on the site; set it to false once these are real products. Photos are free Unsplash stock photos (unsplash.com/license), loaded from images.unsplash.com. Marketplace links below are test links to each marketplace's home page.",
+  "_readme": "Shop data. Edit this file, then run: python3 scripts/build.py. Each product gets its own page at /marketplace/<id>/. 'image' may also be a list of images for a gallery. 'sample: true' shows a 'sample products' notice on the site; set it to false once these are real products. Photos are free Unsplash stock photos (unsplash.com/license), loaded from images.unsplash.com. Marketplace links below are test links to each marketplace's home page.",
   "sample": true,
   "currency": "£",
   "stores": [
@@ -85,7 +85,7 @@
         "Nickel free"
       ],
       "price": 26,
-      "featured": true,
+      "featured": false,
       "image": "https://images.unsplash.com/photo-1617038220319-276d3cfab638",
       "alt": "Two twisted gold hoop earrings on white stones",
       "links": {
@@ -126,7 +126,7 @@
         "Gift box included"
       ],
       "price": 48,
-      "featured": true,
+      "featured": false,
       "image": "https://images.unsplash.com/photo-1783541507490-edb026e2a961",
       "alt": "Gold necklace with an oval pendant on a textured surface",
       "links": {
@@ -147,7 +147,7 @@
         "Gift box included"
       ],
       "price": 56,
-      "featured": true,
+      "featured": false,
       "image": "https://images.unsplash.com/photo-1603561591411-07134e71a2a9",
       "alt": "Rose gold ring with a rectangular pink stone and small crystals",
       "links": {
@@ -190,7 +190,7 @@
         "Sold as a pair"
       ],
       "price": 42,
-      "featured": true,
+      "featured": false,
       "image": "https://images.unsplash.com/photo-1690175867343-2af70ea57537",
       "alt": "A pair of gold bracelets on a wooden box",
       "links": {

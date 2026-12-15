@@ -43,18 +43,38 @@
       "permanent": true
     },
     {
-      "source": "/(shop|privacy|terms|cookies).html",
+      "source": "/(privacy|terms|cookies).html",
       "destination": "/$1/",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "destination": "/marketplace/",
+      "permanent": true
+    },
+    {
+      "source": "/shop.html",
+      "destination": "/marketplace/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/:path*",
+      "destination": "/marketplace/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/checkout(/.*)?",
+      "destination": "/marketplace/",
+      "permanent": true
+    },
+    {
+      "source": "/stewardbooks",
+      "destination": "/labs/stewardbooks/",
       "permanent": true
     },
     {
       "source": "/(world|cinema|about|airfryer|petplanner|familybudget|help|studio)(/.*)?",
       "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/(marketplace|checkout)(/.*)?",
-      "destination": "/shop/",
       "permanent": true
     },
     {

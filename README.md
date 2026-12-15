@@ -2,7 +2,7 @@
 
 Static company site for Five14 Trading Ltd. No build step: Vercel serves the files as they are.
 `vercel.json` turns on clean URLs (`/privacy` serves `privacy.html`), adds security headers and
-redirects the old shop pages (`/shop`, `/world`, `/cinema`…) to the home page.
+redirects old addresses: `/shop` to `/marketplace/`, and the previous site's pages (`/world`, `/cinema`…) to the home page.
 
 ## Deploy
 1. `npx vercel` in this folder (sign in with your own Vercel account), or import the repo in the Vercel dashboard
@@ -13,29 +13,33 @@ redirects the old shop pages (`/shop`, `/world`, `/cinema`…) to the home page.
 ## Before going live, check
 - Privacy, terms and cookies pages are plain-English drafts: have them reviewed, and add your ICO registration
   number to `privacy.html` if you have one.
-- The shop uses **sample data**: 14 made-up jewellery products, free Unsplash photos, and marketplace links that
+- The marketplace uses **sample data**: 14 made-up jewellery products, free Unsplash photos, and marketplace links that
   go to each marketplace's home page. A "Sample products" notice shows while `"sample": true` in
-  `data/products.json`. Replace them with real products before launch (see "Editing the shop").
-- The two "Coming soon" software cards are placeholders.
+  `data/products.json`. Replace them with real products before launch (see "Editing the marketplace").
+- The StewardBooks page (`labs/stewardbooks/index.html`) has three screenshot slots marked "Screenshot: ...".
+  Save screenshots in `assets/stewardbooks/` and replace each `<span>Screenshot: ...</span>` with an `<img>`.
+- "Request a demo" opens an email to info@ with a short template; there is no form on the site.
 - The logo (`assets/emblem.svg`) and colours come from the previous five14trading site.
 - The Services list is a first draft: confirm which services you actually offer.
 - `assets/og.png` is the social preview image (1200×630).
 
-## Editing the shop
+## Editing the marketplace
 All products, categories and marketplace shops live in `data/products.json`. After editing it, run
 
     python3 scripts/build.py
 
-which writes `shop/index.html` (the catalogue with filters), one page per product at
-`shop/<id>/index.html`, the sitemap, and the generated parts of `index.html` (featured rail, where-to-buy cards).
+which writes `marketplace/index.html` (the collection with filters), one page per product at
+`marketplace/<id>/index.html`, the sitemap, the shared header and footer on every page, and the generated parts of
+`index.html` (featured pieces, where-to-buy links). Edit the menu or footer in `scripts/build.py`, not in the pages.
 Commit the result; the hosts serve the HTML as it is, with no build step. Pages live in folders
-(`/shop/`, `/shop/pearl-studs/`, `/privacy/`), so the same addresses work on Vercel, GitHub Pages and any
+(`/marketplace/`, `/marketplace/pearl-studs/`, `/labs/stewardbooks/`, `/privacy/`), so the same addresses work on Vercel, GitHub Pages and any
 local server, e.g. `python3 -m http.server`.
-- `featured: true` puts a product in the home page rail (8 looks best).
+- `featured: true` puts a product on the home page (4 fit one row).
 - `links` holds only the marketplaces a product is on: `amazon`, `etsy`, `ebay` (add more under `stores`).
 - `description` and `details` fill the product page; `blurb` is the one line on cards.
-- `image` can be a full URL or a file in `assets/` (e.g. `./assets/products/twin-band.webp`), or a list of them for a photo gallery.
-- A product's `id` is its address: `/shop/<id>/`. Don't change it once the site is live.
+- `image` can be a full URL or a file in `assets/` (e.g. `./assets/products/twin-band.webp`), or a list of them for a photo gallery (close-ups, gift box): visitors can switch photos and enlarge them. `alt` can be a matching list.
+- `brand` (optional, e.g. `"Eira Wen"`) shows above the product name on cards and product pages.
+- A product's `id` is its address: `/marketplace/<id>/`. Don't change it once the site is live.
 - Set `"sample": false` when the data is real: that removes the notice and adds product data for search engines.
 
 ## GitHub Pages (alternative or preview)

@@ -15,16 +15,7 @@
   }
   document.querySelectorAll('.slide').forEach((s) => { if (!('IntersectionObserver' in window) || !s.id) s.classList.add('on'); });
 
-  // Home: arrows move the featured-products rail by one card.
-  const rail = document.querySelector('.rail');
-  document.querySelectorAll('[data-scroll]').forEach((b) => b.addEventListener('click', () => {
-    if (!rail) return;
-    const card = rail.querySelector('.item');
-    const step = card ? card.getBoundingClientRect().width + 20 : 300;
-    rail.scrollBy({ left: step * Number(b.dataset.scroll), behavior: 'smooth' });
-  }));
-
-  // Shop: category filters. The address hash (#rings) picks a category, so the home page can link to one.
+  // Marketplace: category filters. The address hash (#rings) picks a category, so the home page can link to one.
   const chips = [...document.querySelectorAll('.chip[data-filter]')];
   const items = [...document.querySelectorAll('.grid .item')];
   const count = document.querySelector('[data-count]');
@@ -44,12 +35,48 @@
     window.addEventListener('hashchange', () => apply(location.hash.slice(1) || 'all'));
   }
 
-  // Product page: thumbnails swap the main photo.
-  const mainImg = document.querySelector('[data-main]');
-  document.querySelectorAll('.thumb').forEach((t, _, all) => t.addEventListener('click', () => {
-    if (mainImg) mainImg.src = t.dataset.src;
-    all.forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
-  }));
+  // Product page: thumbnails switch the photo; the photo opens full screen, with arrows and keys for more.
+  const media = document.querySelector('[data-photos]');
+  if (media) {
+    const photos = JSON.parse(media.dataset.photos);
+    const main = media.querySelector('[data-main]');
+    const thumbs = [...media.querySelectorAll('.thumb')];
+    const box = document.querySelector('.lightbox');
+    const big = box && box.querySelector('[data-lightbox-img]');
+    const counter = box && box.querySelector('[data-lb-count]');
+    let current = 0;
+    const show = (i) => {
+      current = (i + photos.length) % photos.length;
+      const ph = photos[current];
+      main.src = ph.src; main.alt = ph.alt;
+      thumbs.forEach((t, n) => t.setAttribute('aria-pressed', String(n === current)));
+      if (big) { big.src = ph.full; big.alt = ph.alt; }
+      if (counter) counter.textContent = `${current + 1} of ${photos.length}`;
+    };
+    thumbs.forEach((t) => t.addEventListener('click', () => show(Number(t.dataset.index))));
+    if (box && box.showModal) {
+      media.querySelector('[data-zoom]').addEventListener('click', () => { show(current); box.showModal(); });
+      box.addEventListener('click', (ev) => {
+        const step = ev.target.closest('[data-step]');
+        if (step) show(current + Number(step.dataset.step));
+        else if (ev.target.closest('[data-close]') || ev.target === box) box.close();
+      });
+      box.addEventListener('keydown', (ev) => {
+        if (photos.length > 1 && ev.key === 'ArrowRight') show(current + 1);
+        if (photos.length > 1 && ev.key === 'ArrowLeft') show(current - 1);
+      });
+    }
+  }
+
+  // Small screens: the Menu button opens the main links; choosing one closes it.
+  const menuBtn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('site-nav');
+  if (menuBtn && nav) {
+    const setOpen = (open) => { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? 'Close' : 'Menu'; };
+    menuBtn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.addEventListener('click', (ev) => { if (ev.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') setOpen(false); });
+  }
 
   const y = document.querySelector('[data-year]');
   if (y) y.textContent = new Date().getFullYear();
